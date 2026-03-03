@@ -1,0 +1,14 @@
+# Archive — development scripts, debug tools, snapshots
+archive/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Output presets
+*.ngrr
+!template.ngrr
