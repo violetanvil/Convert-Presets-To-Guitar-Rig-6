@@ -185,6 +185,7 @@ AMP_GENRE_MAP = {
 # Genre hierarchy: flat genre → (primary_umbrella, sub_genre, [secondary_umbrellas])
 # Sub-genre appears under both primary and each secondary umbrella.
 GENRE_HIERARCHY = {
+    # Rock sub-genres
     'Classic Rock':    ('Rock', 'Classic Rock', []),
     'Garage':          ('Rock', 'Garage Rock', ['Alternative']),
     'Rockabilly':      ('Rock', 'Rockabilly', ['Country']),
@@ -192,21 +193,26 @@ GENRE_HIERARCHY = {
     'Modern Rock':     ('Rock', 'Modern Rock', []),
     'Post-Rock':       ('Rock', 'Post-Rock', ['Ambient']),
     'Rock':            ('Rock', None, []),
+    # Alternative sub-genres
     'Alternative Rock':('Alternative', 'Alternative Rock', ['Rock']),
     'Grunge':          ('Alternative', 'Grunge', ['Rock']),
+    # Metal sub-genres
     'Hard Rock':       ('Metal', 'Hard Rock', ['Rock']),
     'Heavy Metal':     ('Metal', 'Heavy Metal', []),
     'Black Metal':     ('Metal', 'Black Metal', []),
-    'Blues':            ('Blues', 'Blues', []),
+    # Blues sub-genres
+    'Blues':            ('Blues', None, []),
     'Blues Rock':       ('Blues', 'Blues Rock', ['Rock']),
-    'Jazz':            ('Blues', 'Jazz', []),
-    'Fusion':          ('Blues', 'Fusion', ['Experimental']),
-    'Country':         ('Country', 'Country', []),
-    'Acoustic':        ('Country', 'Acoustic', []),
-    'Funk':            ('Funk & Soul', 'Funk', []),
-    'Ambient':         ('Ambient', 'Ambient', ['Experimental']),
+    # Experimental sub-genres
     'Psychedelic':     ('Experimental', 'Psychedelic', ['Rock']),
-    'Experimental':    ('Experimental', 'Experimental', []),
+    'Experimental':    ('Experimental', None, []),
+    # Top-level only (no sub-genres)
+    'Jazz':            ('Jazz', None, []),
+    'Fusion':          ('Fusion', None, []),
+    'Country':         ('Country', None, []),
+    'Acoustic':        ('Acoustic', None, []),
+    'Funk':            ('Funk', None, []),
+    'Ambient':         ('Ambient', None, []),
 }
 
 # Effects used for Fusion detection (beyond basic amp+reverb setup)
@@ -506,6 +512,9 @@ def build_attributes_xml(genre, characters, fx_types, amplifiers, input_source,
                         paths.add(f'RP://Genres\t{umbrella}\t{sub}')
             else:
                 paths.add(f'RP://Genres\t{primary}')
+            if extra_genre_umbrellas and not sub:
+                for umbrella in extra_genre_umbrellas:
+                    paths.add(f'RP://Genres\t{umbrella}')
         else:
             paths.add(f'RP://Genres\t{genre}')
 
